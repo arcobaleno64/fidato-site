@@ -10,63 +10,107 @@
   <h1 style="font-size:1.6rem;border-bottom:1px solid #e0dcd3;padding-bottom:8px;">Fidato — 隱私權政策</h1>
   <p style="color:#6b675f;">最後更新：2026-07-15</p>
 
-  <p>Fidato 是一款鑑識級稽核時鐘桌面應用。我們重視您的隱私，本政策說明 Fidato 如何處理資料。</p>
+  <p>Fidato 是一款稽核導向的桌面時鐘應用。本政策說明 App 在您的裝置上存取、
+     處理與儲存哪些資料，以及公開 SNTP 校時所涉及的網路資訊。</p>
 
-  <h2 style="font-size:1.2rem;">資料收集</h2>
-  <p><strong>Fidato 不收集任何個人資料。</strong>無帳號、無登入、無分析、無追蹤、無遙測。</p>
+  <h2 style="font-size:1.2rem;">開發者接收的資料</h2>
+  <p><strong>Fidato 開發者不會接收、蒐集或儲存 App 遙測或使用者資料。</strong>
+     App 無帳號、無登入、無分析、無追蹤、無廣告，也不會自行上傳證據或設定。</p>
 
-  <h2 style="font-size:1.2rem;">本機處理</h2>
-  <p>所有時間計算、證據雜湊（SHA-256）、Ed25519 簽章與證據匯出皆在您的裝置本機完成。
-     簽章金鑰僅儲存於本機 <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code>，永不離開您的裝置。
-     使用者名稱在納入任何證據或顯示前一律遮罩處理（僅保留首尾字元）。</p>
+  <h2 style="font-size:1.2rem;">本機存取與儲存</h2>
+  <p>為顯示稽核狀態及建立證據，Fidato 會在本機讀取未遮罩的 Windows 主機名、
+     Windows 使用者名稱、時區、系統時間與 Windows Time 狀態。使用者名稱會依長度遮罩後
+     才顯示或寫入證據；一般僅保留首尾字元，單一字元名稱則無法再遮罩。主機名不會遮罩。</p>
+  <p>外觀、視窗位置、置頂／鎖定及簽章開關等設定儲存於
+     <code>%APPDATA%\tw.edu.yuntech.fidato\settings.json</code>。啟用 Ed25519 簽章並首次匯出時，
+     App 會在 <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code> 建立本機私鑰與公鑰。
+     私鑰不會由 Fidato 上傳。</p>
 
   <h2 style="font-size:1.2rem;">網路連線</h2>
-  <p>Fidato 的唯一網路用途是 NTP/SNTP 校時：向公開時間伺服器
+  <p>Fidato 自身發起的網路連線僅用於 NTP/SNTP 校時：App 啟動後、約每 10 分鐘及使用者
+     手動同步時，會向公開時間伺服器
      （<code>time.stdtime.gov.tw</code>、<code>tock.stdtime.gov.tw</code>、
      <code>pool.ntp.org</code>）發送標準 NTP 查詢（UDP 連接埠 123），以計算時間偏移。
-     此過程不傳送任何個人或裝置可識別資訊，亦不進行其他任何連線。</p>
+     NTP payload 不含主機名、使用者名稱或證據內容；但時間伺服器及網路服務提供者仍可能
+     觀察來源 IP、查詢時間與一般網路中繼資料。</p>
 
   <h2 style="font-size:1.2rem;">證據檔案</h2>
-  <p>您匯出的證據 zip（含 manifest.json、僅擷取 Fidato 視窗的 screenshot.png，
-     與可選的 signature.ed25519）僅寫入您於存檔對話框中明確選擇的位置。
-     Fidato 不會擷取其他應用程式或整個桌面，也不會自行上傳、分享或背景存取這些檔案。</p>
+  <p>只有在您點選「匯出證據」並於存檔對話框選擇位置後，Fidato 才會建立 ZIP。
+     <code>manifest.json</code> 包含時間、時區、未遮罩主機名、遮罩使用者名稱、App 版本、
+     同步狀態、偏移、證據 ID 與雜湊；<code>screenshot.png</code> 由 Windows 視窗專屬擷取功能
+     產生，不擷取其他應用程式或整個桌面；啟用簽章時另含 <code>signature.ed25519</code>。
+     Fidato 不會自行上傳、分享或背景讀取匯出的 ZIP。</p>
+
+  <h2 style="font-size:1.2rem;">使用者控制與刪除</h2>
+  <p>您可選擇是否匯出、是否啟用簽章及 ZIP 儲存位置。關閉 Fidato 後，可刪除上述
+     <code>settings.json</code> 與 <code>keys</code> 目錄以移除本機設定與金鑰；刪除金鑰前請自行
+     保存仍需用來驗證既有簽章的公鑰。匯出 ZIP 由您在所選位置自行管理及刪除。</p>
+
+  <h2 style="font-size:1.2rem;">校時與簽章限制</h2>
+  <p>Fidato 使用未經伺服器身分驗證的公開 SNTP 回應估算本機時間偏移，不提供權威時間戳、
+     NTS 保護或對抗主動網路攻擊的保證。Ed25519 簽章可驗證證據位元組未被修改且由對應本機
+     金鑰簽署，但不能證明時間伺服器的身分或時間本身絕對正確。</p>
 
   <h2 style="font-size:1.2rem;">聯絡</h2>
-  <p>如有隱私相關疑問，請透過 Microsoft Store 商店頁面與我們聯繫。</p>
+  <p>如有隱私相關疑問，請使用
+     <a href="https://github.com/arcobaleno64/fidato-site/issues">Fidato 公開問題追蹤器</a>。</p>
 
   <hr style="border:none;border-top:1px solid #e0dcd3;margin:32px 0;">
 
   <h1 style="font-size:1.6rem;border-bottom:1px solid #e0dcd3;padding-bottom:8px;">Fidato — Privacy Policy</h1>
   <p style="color:#6b675f;">Last updated: 2026-07-15</p>
 
-  <p>Fidato is a forensic-grade audit clock desktop application. We respect your privacy. This policy
-     explains how Fidato handles data.</p>
+  <p>Fidato is an audit-oriented desktop clock. This policy explains what the app accesses,
+     processes, and stores on your device, and the network information involved in public SNTP
+     time synchronization.</p>
 
-  <h2 style="font-size:1.2rem;">Data collection</h2>
-  <p><strong>Fidato collects no personal data.</strong> No accounts, no sign-in, no analytics,
-     no tracking, no telemetry.</p>
+  <h2 style="font-size:1.2rem;">Data received by the developer</h2>
+  <p><strong>The Fidato developer does not receive, collect, or store app telemetry or user data.</strong>
+     The app has no accounts, sign-in, analytics, tracking, or advertising, and does not upload
+     evidence or settings.</p>
 
-  <h2 style="font-size:1.2rem;">Local processing</h2>
-  <p>All time computation, evidence hashing (SHA-256), Ed25519 signing, and evidence export are
-     performed locally on your device. The signing key is stored only on your machine under
-     <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code> and never leaves it. Your username is always
-     masked (only the first and last characters are kept) before it is included in any evidence
-     or display.</p>
+  <h2 style="font-size:1.2rem;">Local access and storage</h2>
+  <p>To display audit status and create evidence, Fidato locally reads the unmasked Windows host
+     name, Windows user name, time zone, system time, and Windows Time status. The user name is
+     masked according to its length before display or export; normally only its first and last
+     characters remain, while a one-character name cannot be further masked. The host name is not masked.</p>
+  <p>Appearance, window position, pin/lock behavior, and the signing preference are stored in
+     <code>%APPDATA%\tw.edu.yuntech.fidato\settings.json</code>. When Ed25519 signing is enabled and
+     evidence is first exported, the app creates a local private/public key pair under
+     <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code>. Fidato does not upload the private key.</p>
 
   <h2 style="font-size:1.2rem;">Network access</h2>
-  <p>Fidato's only network use is NTP/SNTP time synchronization: it sends standard NTP queries
-     (UDP port 123) to public time servers (<code>time.stdtime.gov.tw</code>,
-     <code>tock.stdtime.gov.tw</code>, <code>pool.ntp.org</code>) to compute a time offset. No
-     personal or device-identifying information is transmitted, and no other connections are made.</p>
+  <p>The only connections initiated by Fidato are for NTP/SNTP synchronization. After startup,
+     approximately every 10 minutes, and when manually requested, it sends standard NTP queries
+     over UDP port 123 to <code>time.stdtime.gov.tw</code>, <code>tock.stdtime.gov.tw</code>, and
+     <code>pool.ntp.org</code>. The NTP payload contains no host name, user name, or evidence content;
+     however, the time server and network providers may observe the source IP address, query time,
+     and ordinary network metadata.</p>
 
   <h2 style="font-size:1.2rem;">Evidence files</h2>
-  <p>Evidence ZIPs you export contain manifest.json, a screenshot.png limited to the Fidato window,
-     and an optional signature.ed25519. They are written only to the location you explicitly choose
-     in the save dialog. Fidato does not capture other applications or the full desktop, and never
-     uploads, shares, or accesses these files in the background.</p>
+  <p>Fidato creates a ZIP only after you select Export Evidence and choose a save location.
+     <code>manifest.json</code> includes time values, time zone, the unmasked host name, masked user
+     name, app version, synchronization status, offset, evidence ID, and hash. A Windows
+     window-specific capture produces <code>screenshot.png</code> without capturing other apps or
+     the full desktop. When enabled, the ZIP also contains <code>signature.ed25519</code>. Fidato does
+     not upload, share, or read exported ZIPs in the background.</p>
+
+  <h2 style="font-size:1.2rem;">User controls and deletion</h2>
+  <p>You choose whether to export, whether to enable signing, and where to save the ZIP. After
+     closing Fidato, you may delete the settings file and keys directory above to remove local
+     settings and keys. Preserve the public key first if it is still needed to verify existing
+     signatures. You manage and delete exported ZIPs at their chosen locations.</p>
+
+  <h2 style="font-size:1.2rem;">Time and signature limitations</h2>
+  <p>Fidato estimates local clock offset from public SNTP responses without authenticating the
+     server identity. It does not provide an authoritative timestamp, NTS protection, or a guarantee
+     against active network attacks. An Ed25519 signature can show that the evidence bytes were not
+     changed and were signed by the corresponding local key; it does not prove the time server's
+     identity or that the time itself is absolutely correct.</p>
 
   <h2 style="font-size:1.2rem;">Contact</h2>
-  <p>For privacy questions, please reach us via the Microsoft Store listing.</p>
+  <p>For privacy questions, use the
+     <a href="https://github.com/arcobaleno64/fidato-site/issues">public Fidato issue tracker</a>.</p>
 
 </body>
 </html>
