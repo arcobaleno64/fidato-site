@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fidato 隱私權政策 / Privacy Policy</title>
+</head>
+<body style="max-width:760px;margin:40px auto;padding:0 20px;font-family:'Segoe UI','Microsoft JhengHei UI',sans-serif;line-height:1.7;color:#1a1816;background:#faf9f6;">
+
+  <h1 style="font-size:1.6rem;border-bottom:1px solid #e0dcd3;padding-bottom:8px;">Fidato — 隱私權政策</h1>
+  <p style="color:#6b675f;">最後更新：2026-07-15</p>
+
+  <p>Fidato 是一款鑑識級稽核時鐘桌面應用。我們重視您的隱私，本政策說明 Fidato 如何處理資料。</p>
+
+  <h2 style="font-size:1.2rem;">資料收集</h2>
+  <p><strong>Fidato 不收集任何個人資料。</strong>無帳號、無登入、無分析、無追蹤、無遙測。</p>
+
+  <h2 style="font-size:1.2rem;">本機處理</h2>
+  <p>所有時間計算、證據雜湊（SHA-256）、Ed25519 簽章與證據匯出皆在您的裝置本機完成。
+     簽章金鑰僅儲存於本機 <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code>，永不離開您的裝置。
+     使用者名稱在納入任何證據或顯示前一律遮罩處理（僅保留首尾字元）。</p>
+
+  <h2 style="font-size:1.2rem;">網路連線</h2>
+  <p>Fidato 的唯一網路用途是 NTP/SNTP 校時：向公開時間伺服器
+     （<code>time.stdtime.gov.tw</code>、<code>tock.stdtime.gov.tw</code>、
+     <code>pool.ntp.org</code>）發送標準 NTP 查詢（UDP 連接埠 123），以計算時間偏移。
+     此過程不傳送任何個人或裝置可識別資訊，亦不進行其他任何連線。</p>
+
+  <h2 style="font-size:1.2rem;">證據檔案</h2>
+  <p>您匯出的證據 zip（含 manifest.json、僅擷取 Fidato 視窗的 screenshot.png，
+     與可選的 signature.ed25519）僅寫入您於存檔對話框中明確選擇的位置。
+     Fidato 不會擷取其他應用程式或整個桌面，也不會自行上傳、分享或背景存取這些檔案。</p>
+
+  <h2 style="font-size:1.2rem;">聯絡</h2>
+  <p>如有隱私相關疑問，請透過 Microsoft Store 商店頁面與我們聯繫。</p>
+
+  <hr style="border:none;border-top:1px solid #e0dcd3;margin:32px 0;">
+
+  <h1 style="font-size:1.6rem;border-bottom:1px solid #e0dcd3;padding-bottom:8px;">Fidato — Privacy Policy</h1>
+  <p style="color:#6b675f;">Last updated: 2026-07-15</p>
+
+  <p>Fidato is a forensic-grade audit clock desktop application. We respect your privacy. This policy
+     explains how Fidato handles data.</p>
+
+  <h2 style="font-size:1.2rem;">Data collection</h2>
+  <p><strong>Fidato collects no personal data.</strong> No accounts, no sign-in, no analytics,
+     no tracking, no telemetry.</p>
+
+  <h2 style="font-size:1.2rem;">Local processing</h2>
+  <p>All time computation, evidence hashing (SHA-256), Ed25519 signing, and evidence export are
+     performed locally on your device. The signing key is stored only on your machine under
+     <code>%APPDATA%\tw.edu.yuntech.fidato\keys\</code> and never leaves it. Your username is always
+     masked (only the first and last characters are kept) before it is included in any evidence
+     or display.</p>
+
+  <h2 style="font-size:1.2rem;">Network access</h2>
+  <p>Fidato's only network use is NTP/SNTP time synchronization: it sends standard NTP queries
+     (UDP port 123) to public time servers (<code>time.stdtime.gov.tw</code>,
+     <code>tock.stdtime.gov.tw</code>, <code>pool.ntp.org</code>) to compute a time offset. No
+     personal or device-identifying information is transmitted, and no other connections are made.</p>
+
+  <h2 style="font-size:1.2rem;">Evidence files</h2>
+  <p>Evidence ZIPs you export contain manifest.json, a screenshot.png limited to the Fidato window,
+     and an optional signature.ed25519. They are written only to the location you explicitly choose
+     in the save dialog. Fidato does not capture other applications or the full desktop, and never
+     uploads, shares, or accesses these files in the background.</p>
+
+  <h2 style="font-size:1.2rem;">Contact</h2>
+  <p>For privacy questions, please reach us via the Microsoft Store listing.</p>
+
+</body>
+</html>
